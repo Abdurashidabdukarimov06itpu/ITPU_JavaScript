@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDev - Products & Services</title>
+    <link rel="stylesheet" href="../dist/style.css">
+    <link rel="stylesheet" href="../dist/mobile.css" media="(max-width: 768px)">
+</head>
+<body>
+    <!-- HEADER & NAVIGATION -->
+    <header class="header">
+        <div class="header__container">
+            <div class="header__logo">
+                <h1 class="logo__text">WebDev</h1>
+            </div>
+            <nav class="header__nav nav">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="#" class="nav__link" data-page="home">🏠 Home</a>
+                    </li>
+                    <li class="nav__item nav__item--submenu">
+                        <a href="#" class="nav__link">📦 Products ▾</a>
+                        <ul class="nav__submenu">
+                            <li class="nav__submenu-item">
+                                <a href="#" class="nav__submenu-link" data-page="products">All Products</a>
+                            </li>
+                            <li class="nav__submenu-item">
+                                <a href="#" class="nav__submenu-link" data-page="gallery">Gallery</a>
+                            </li>
+                            <li class="nav__submenu-item">
+                                <a href="#" class="nav__submenu-link" data-page="services">Services</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#" class="nav__link" data-page="blog">📰 Blog</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#" class="nav__link" data-page="testimonials">⭐ Testimonials</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#" class="nav__link" data-page="faq">❓ FAQ</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#" class="nav__link" data-page="about">ℹ️ About</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#" class="nav__link" data-page="contacts">📧 Contacts</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- IMAGE SLIDER -->
+    <section class="slider">
+        <div class="slider__container">
+            <div class="slider__slides">
+                <div class="slider__slide slider__slide--active">
+                    <img src="https://via.placeholder.com/1200x400?text=Slide+1" alt="Slide 1" class="slider__image">
+                </div>
+                <div class="slider__slide">
+                    <img src="https://via.placeholder.com/1200x400?text=Slide+2" alt="Slide 2" class="slider__image">
+                </div>
+                <div class="slider__slide">
+                    <img src="https://via.placeholder.com/1200x400?text=Slide+3" alt="Slide 3" class="slider__image">
+                </div>
+            </div>
+            <div class="slider__controls">
+                <button class="slider__button slider__button--prev" aria-label="Previous slide">❮</button>
+                <button class="slider__button slider__button--next" aria-label="Next slide">❯</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN LAYOUT: SIDEBAR + CONTENT -->
+    <div class="container main-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3 class="sidebar__title">Categories</h3>
+            <ul class="sidebar__list">
+                <li class="sidebar__item"><a href="#" class="sidebar__link" data-category="all">All Items</a></li>
+                <li class="sidebar__item"><a href="#" class="sidebar__link" data-category="electronics">Electronics</a></li>
+                <li class="sidebar__item"><a href="#" class="sidebar__link" data-category="books">Books</a></li>
+                <li class="sidebar__item"><a href="#" class="sidebar__link" data-category="clothing">Clothing</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Breadcrumbs -->
+            <nav class="breadcrumbs" aria-label="breadcrumb">
+                <ol class="breadcrumbs__list">
+                    <li class="breadcrumbs__item"><a href="#" class="breadcrumbs__link" data-page="home">Home</a></li>
+                    <li class="breadcrumbs__item" id="breadcrumb-section">
+                        <a href="#" class="breadcrumbs__link" data-page="products">Products</a>
+                    </li>
+                    <li class="breadcrumbs__item breadcrumbs__item--current" id="breadcrumb-current">Items</li>
+                </ol>
+            </nav>
+
+            <!-- PAGE 1: HOME -->
+            <section id="page-home" class="page-section page-section--active">
+                <article class="about">
+                    <h2>Welcome to WebDev</h2>
+                    <p>
+                        We provide high-quality products and services for web developers and tech enthusiasts.
+                        Explore our catalog, discover amazing products, and join our community.
+                    </p>
+                    <p>
+                        Our mission is to make technology accessible and affordable for everyone.
+                        Browse our products, check out our gallery, and get in touch with us!
+                    </p>
+                </article>
+            </section>
+
+            <!-- PAGE 2: PRODUCTS -->
+            <section id="page-products" class="page-section">
+                <article class="products__header">
+                    <h2 class="products__title">Products</h2>
+                    <div class="products__controls">
+                        <input type="text" class="products__search" id="search-input" placeholder="Search products...">
+                        <select class="products__filter" id="sort-select">
+                            <option value="">Sort By</option>
+                            <option value="name-asc">Name (A-Z)</option>
+                            <option value="name-desc">Name (Z-A)</option>
+                            <option value="price-asc">Price (Low-High)</option>
+                            <option value="price-desc">Price (High-Low)</option>
+                        </select>
+                    </div>
+                </article>
+
+                <!-- Loading Spinner -->
+                <div class="loading" id="loading-products" style="display: none;">
+                    <div class="loading__spinner"></div>
+                </div>
+
+                <!-- Error Message -->
+                <div class="error-message" id="error-products" style="display: none;">
+                    <h4 class="error-message__title">Error</h4>
+                    <p id="error-text"></p>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products__list" id="products-list"></div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination"></div>
+            </section>
+
+            <!-- PAGE 3: GALLERY -->
+            <section id="page-gallery" class="page-section">
+                <article class="gallery__header">
+                    <h2 class="gallery__title">Gallery</h2>
+                </article>
+
+                <!-- Loading Spinner -->
+                <div class="loading" id="loading-gallery" style="display: none;">
+                    <div class="loading__spinner"></div>
+                </div>
+
+                <!-- Error Message -->
+                <div class="error-message" id="error-gallery" style="display: none;">
+                    <h4 class="error-message__title">Error</h4>
+                    <p id="error-gallery-text"></p>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="gallery__grid" id="gallery-grid"></div>
+            </section>
+
+            <!-- PAGE 4: ABOUT -->
+            <section id="page-about" class="page-section">
+                <article class="about">
+                    <h2>About Us</h2>
+                    <p>
+                        WebDev was founded with a mission to provide developers with the tools and resources they need
+                        to succeed. We believe in quality, innovation, and customer satisfaction.
+                    </p>
+                    <h3>Our Values</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 2;">
+                        <li>✓ Quality: We never compromise on product quality</li>
+                        <li>✓ Innovation: We stay ahead of technology trends</li>
+                        <li>✓ Support: We're here to help you succeed</li>
+                        <li>✓ Community: We build together with our customers</li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- PAGE 5: SERVICES -->
+            <section id="page-services" class="page-section">
+                <article class="services__header">
+                    <h2>Our Services</h2>
+                    <p>Comprehensive solutions for all your web development needs</p>
+                </article>
+                <div class="services__grid">
+                    <article class="service-card">
+                        <h3 class="service-card__title">Web Design</h3>
+                        <p class="service-card__description">Beautiful, responsive designs that engage your audience and drive conversions.</p>
+                        <ul class="service-card__features">
+                            <li>✓ Responsive layouts</li>
+                            <li>✓ Modern UI/UX</li>
+                            <li>✓ Cross-browser compatible</li>
+                        </ul>
+                    </article>
+                    <article class="service-card">
+                        <h3 class="service-card__title">Web Development</h3>
+                        <p class="service-card__description">Custom web applications built with the latest technologies and best practices.</p>
+                        <ul class="service-card__features">
+                            <li>✓ Full-stack development</li>
+                            <li>✓ API integration</li>
+                            <li>✓ Performance optimized</li>
+                        </ul>
+                    </article>
+                    <article class="service-card">
+                        <h3 class="service-card__title">Consulting</h3>
+                        <p class="service-card__description">Expert guidance to help you make the right technology decisions.</p>
+                        <ul class="service-card__features">
+                            <li>✓ Architecture planning</li>
+                            <li>✓ Technology selection</li>
+                            <li>✓ Code review</li>
+                        </ul>
+                    </article>
+                    <article class="service-card">
+                        <h3 class="service-card__title">Support & Maintenance</h3>
+                        <p class="service-card__description">24/7 support and maintenance to keep your site running smoothly.</p>
+                        <ul class="service-card__features">
+                            <li>✓ 24/7 monitoring</li>
+                            <li>✓ Security updates</li>
+                            <li>✓ Performance tuning</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <!-- PAGE 6: BLOG -->
+            <section id="page-blog" class="page-section">
+                <article class="blog__header">
+                    <h2>Latest Blog Posts</h2>
+                    <p>Stay updated with our latest articles and insights</p>
+                </article>
+                <div class="blog__grid">
+                    <article class="blog-post">
+                        <div class="blog-post__image">📱</div>
+                        <h3 class="blog-post__title">Web Development Trends 2025</h3>
+                        <p class="blog-post__date">December 15, 2025</p>
+                        <p class="blog-post__excerpt">Discover the latest trends in web development and how they can help your project succeed.</p>
+                        <a href="#" class="blog-post__link">Read More →</a>
+                    </article>
+                    <article class="blog-post">
+                        <div class="blog-post__image">🎨</div>
+                        <h3 class="blog-post__title">Designing for Mobile First</h3>
+                        <p class="blog-post__date">December 10, 2025</p>
+                        <p class="blog-post__excerpt">Mobile-first design is essential in today's digital landscape. Learn best practices.</p>
+                        <a href="#" class="blog-post__link">Read More →</a>
+                    </article>
+                    <article class="blog-post">
+                        <div class="blog-post__image">⚡</div>
+                        <h3 class="blog-post__title">Performance Optimization Tips</h3>
+                        <p class="blog-post__date">December 5, 2025</p>
+                        <p class="blog-post__excerpt">Make your website lightning fast with these proven optimization techniques.</p>
+                        <a href="#" class="blog-post__link">Read More →</a>
+                    </article>
+                    <article class="blog-post">
+                        <div class="blog-post__image">🔒</div>
+                        <h3 class="blog-post__title">Web Security Best Practices</h3>
+                        <p class="blog-post__date">November 28, 2025</p>
+                        <p class="blog-post__excerpt">Protect your website from threats with essential security practices.</p>
+                        <a href="#" class="blog-post__link">Read More →</a>
+                    </article>
+                    <article class="blog-post">
+                        <div class="blog-post__image">📊</div>
+                        <h3 class="blog-post__title">SEO Strategies That Work</h3>
+                        <p class="blog-post__date">November 20, 2025</p>
+                        <p class="blog-post__excerpt">Improve your search rankings with proven SEO strategies and techniques.</p>
+                        <a href="#" class="blog-post__link">Read More →</a>
+                    </article>
+                    <article class="blog-post">
+                        <div class="blog-post__image">🚀</div>
+                        <h3 class="blog-post__title">Launching Your Project Successfully</h3>
+                        <p class="blog-post__date">November 15, 2025</p>
+                        <p class="blog-post__excerpt">A comprehensive guide to launching your web project and making an impact.</p>
+                        <a href="#" class="blog-post__link">Read More →</a>
+                    </article>
+                </div>
+            </section>
+
+            <!-- PAGE 7: TESTIMONIALS -->
+            <section id="page-testimonials" class="page-section">
+                <article class="testimonials__header">
+                    <h2>What Our Clients Say</h2>
+                    <p>Real feedback from satisfied customers</p>
+                </article>
+                <div class="testimonials__grid">
+                    <article class="testimonial">
+                        <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial__text">"WebDev transformed our online presence. Highly recommended!"</p>
+                        <p class="testimonial__author">- Sarah Johnson, CEO of TechCorp</p>
+                    </article>
+                    <article class="testimonial">
+                        <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial__text">"Professional, responsive, and results-driven. Great team to work with!"</p>
+                        <p class="testimonial__author">- Michael Chen, Marketing Director</p>
+                    </article>
+                    <article class="testimonial">
+                        <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial__text">"The quality of work exceeded our expectations. Will definitely work with them again."</p>
+                        <p class="testimonial__author">- Emma Wilson, Startup Founder</p>
+                    </article>
+                    <article class="testimonial">
+                        <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial__text">"Excellent support and attention to detail. Fantastic experience!"</p>
+                        <p class="testimonial__author">- David Martinez, Product Manager</p>
+                    </article>
+                    <article class="testimonial">
+                        <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial__text">"They understand web development deeply and deliver exceptional results."</p>
+                        <p class="testimonial__author">- Lisa Anderson, CTO</p>
+                    </article>
+                    <article class="testimonial">
+                        <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial__text">"Best investment we made for our business. Highly professional team!"</p>
+                        <p class="testimonial__author">- James Thompson, Business Owner</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- PAGE 8: FAQ -->
+            <section id="page-faq" class="page-section">
+                <article class="faq__header">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Find answers to common questions about our services</p>
+                </article>
+                <div class="faq__list">
+                    <article class="faq-item">
+                        <h3 class="faq-item__question">How long does a typical project take?</h3>
+                        <p class="faq-item__answer">Project timelines vary based on complexity and requirements. Small projects typically take 2-4 weeks, while larger projects may take 2-3 months.</p>
+                    </article>
+                    <article class="faq-item">
+                        <h3 class="faq-item__question">What is your development process?</h3>
+                        <p class="faq-item__answer">We follow a structured process: planning, design, development, testing, and deployment. Regular communication ensures your project stays on track.</p>
+                    </article>
+                    <article class="faq-item">
+                        <h3 class="faq-item__question">Do you offer ongoing support?</h3>
+                        <p class="faq-item__answer">Yes! We offer comprehensive support packages including bug fixes, updates, and maintenance to keep your site running smoothly.</p>
+                    </article>
+                    <article class="faq-item">
+                        <h3 class="faq-item__question">What technologies do you use?</h3>
+                        <p class="faq-item__answer">We use modern, industry-standard technologies including HTML5, CSS3, JavaScript, and popular frameworks to ensure your site is future-proof.</p>
+                    </article>
+                    <article class="faq-item">
+                        <h3 class="faq-item__question">Can you help with SEO?</h3>
+                        <p class="faq-item__answer">Absolutely! We implement SEO best practices during development and can provide additional consulting for optimization.</p>
+                    </article>
+                    <article class="faq-item">
+                        <h3 class="faq-item__question">How much does a website cost?</h3>
+                        <p class="faq-item__answer">Pricing depends on project scope and features. We offer flexible packages and are happy to discuss options that fit your budget.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- PAGE 9: CONTACTS -->
+            <section id="page-contacts" class="page-section">
+                <article class="contacts__header">
+                    <h2>Contact Us</h2>
+                </article>
+
+                <div class="contacts__container">
+                    <article class="contacts__info">
+                        <h3>Get in Touch</h3>
+                        <p>
+                            <strong>Email:</strong> info@webdev.com
+                        </p>
+                        <p>
+                            <strong>Phone:</strong> +1 (555) 123-4567
+                        </p>
+                        <p>
+                            <strong>Address:</strong><br>
+                            123 Tech Street<br>
+                            San Francisco, CA 94105<br>
+                            USA
+                        </p>
+                        <p style="margin-top: 1.5rem;">
+                            Have questions? We'd love to hear from you. Contact us anytime!
+                        </p>
+                    </article>
+
+                    <!-- Map Container -->
+                    <div class="contacts__map" id="map-container"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer__container">
+            <article>
+                <h3 class="footer__title">WebDev</h3>
+                <p class="footer__text">&copy; 2025 WebDev. All rights reserved. | Your trusted tech partner.</p>
+            </article>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="js/setup.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

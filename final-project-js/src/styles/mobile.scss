@@ -1,0 +1,196 @@
+// ============================================================================
+// MOBILE STYLES (Max-width: 768px)
+// ============================================================================
+
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$color-light-gray: #f8f9fa;
+$color-border: #dee2e6;
+
+// ============================================================================
+// HEADER & NAVIGATION - MOBILE
+// ============================================================================
+
+@media (max-width: 768px) {
+  .header__container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: $spacing-md !important;
+  }
+  
+  .header__nav {
+    margin-left: 0 !important;
+  }
+  
+  .nav__list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: $spacing-sm !important;
+  }
+  
+  .nav__item {
+    border-bottom: 1px solid $color-border;
+  }
+  
+  .nav__link {
+    display: block;
+    padding: $spacing-sm;
+    width: 100%;
+  }
+  
+  .nav__link::after {
+    display: none;
+  }
+  
+  .nav__submenu {
+    display: none;
+    position: static !important;
+    border: none !important;
+    padding: 0;
+    background-color: $color-light-gray;
+  }
+}
+
+// ============================================================================
+// SLIDER - MOBILE
+// ============================================================================
+
+@media (max-width: 768px) {
+  .slider__image {
+    height: 250px !important;
+  }
+  
+  .slider__button {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
+
+// ============================================================================
+// MAIN LAYOUT - MOBILE
+// ============================================================================
+
+@media (max-width: 768px) {
+  .main-layout {
+    grid-template-columns: 1fr !important;
+    gap: $spacing-md !important;
+  }
+}
+
+// ============================================================================
+// PRODUCTS - MOBILE
+// ============================================================================
+
+@media (max-width: 768px) {
+  .products__controls {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: $spacing-sm !important;
+  }
+  
+  .products__search {
+    width: 100% !important;
+  }
+  
+  .products__filter {
+    width: 100% !important;
+  }
+  
+  .products__list {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .product-card__image {
+    height: 200px !important;
+  }
+}
+
+// ============================================================================
+// GALLERY - MOBILE
+// ============================================================================
+
+@media (max-width: 768px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery__grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+// ============================================================================
+// CONTACTS - MOBILE
+// ============================================================================
+
+@media (max-width: 768px) {
+  .contacts__container {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .contacts__map {
+    min-height: 300px !important;
+  }
+}
+
+// ============================================================================
+// GENERAL MOBILE FIXES
+// ============================================================================
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  
+  h2 {
+    font-size: 1.5rem !important;
+  }
+  
+  h3 {
+    font-size: 1.25rem !important;
+  }
+  
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+  
+  button {
+    min-height: 44px;
+  }
+  
+  // Mobile Gallery
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  // Mobile Services
+  .services__grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  // Mobile Blog
+  .blog__grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .blog-post__image {
+    height: 150px !important;
+    font-size: 40px !important;
+  }
+  
+  // Mobile Testimonials
+  .testimonials__grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  // Mobile FAQ
+  .faq-item {
+    border-left-width: 3px !important;
+  }
+}
